@@ -95,8 +95,8 @@ section{position:relative}
 .toc ol{list-style:none;margin:0;padding:0 48px 56px;align-self:end}
 .toc li{font-size:19px;line-height:1.75}
 .toc li span{font-family:var(--heavy);font-weight:800;text-align:right;padding-right:16px}
-.toc li a{color:#fff;text-decoration:none;display:inline-block}
-.toc li a:hover{text-decoration:underline}
+.toc li a{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.6);display:inline-block}
+.toc li a:hover,.toc li a:focus-visible{text-decoration-color:#fff;text-decoration-thickness:2px}
 .toc .ph{min-height:100%}
 
 /* ---------- Photo grid ---------- */
@@ -466,6 +466,8 @@ main>section{background-color:#fff}
 .fx .band .ph,.fx .nuts .ph,.fx .back .ph{height:100vh;height:100svh}
 .fx .back{display:flex;flex-direction:column;height:auto}
 .fx .back .ph{height:calc(100svh - 160px)}
+.fx .illus.draw .field{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.45,0,.2,1) calc(.3s + var(--d,0s))}
+.fx .illus.draw.in .field{stroke-dashoffset:0}
 .fx .rv{opacity:0;transform:translate3d(0,40px,0);transition:opacity .6s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .fx h2.rv{transform:translate3d(-48px,0,0)}
 .fx .rv.in{opacity:1;transform:none}
@@ -832,7 +834,7 @@ table.money th.fy26{color:var(--green-t)}
       </div>
       <div class="foot-side">
         <div class="countries">
-          <div class="big c-blue"><span class="n">18</span><span class="u">Countries</span></div>
+          <div class="big c-blue count"><span class="n">18</span><span class="u">Countries</span></div>
           <div class="legend"><span style="--c:var(--blue)">Currently Active In</span><span style="--c:var(--green)">Future Expansion</span><span style="--c:var(--orange)">Previously Active In</span></div>
         </div>
         <div class="vols">
@@ -899,7 +901,7 @@ table.money th.fy26{color:var(--green-t)}
     <div class="reach">
       <div class="top"><span class="petal" aria-hidden="true"></span><h3 class="display m"><b>Our reach</b></h3></div>
       <div>
-        <div class="big"><span class="n">108</span><span class="u">Clients</span></div>
+        <div class="big count"><span class="n">108</span><span class="u">Clients</span></div>
         <p>Number of food businesses actively engaged in the PFS portfolio this first year</p>
       </div>
     </div>
@@ -1100,14 +1102,14 @@ table.money th.fy26{color:var(--green-t)}
 <section class="fin" id="financials">
   <div class="panel-brown">
     <h2 class="display xl c-white"><b>Financial</b><br>overview</h2>
-    <svg class="illus" viewBox="135 120 512 660" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <svg class="illus draw" viewBox="135 120 512 660" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
       <path d="M205 276C172 298 156 324 157 350C158 378 184 388 224 388C264 388 290 378 291 350C292 324 276 298 243 276Z"/><rect x="203" y="263" width="42" height="13" rx="4"/><path d="M207 263L185 246C193 236 203 239 206 246C211 236 222 236 225 244C229 236 240 236 244 246C248 239 258 236 265 246L242 263"/>
       <path d="M215 352C202 341 205 322 222 309C233 324 230 342 215 352ZM220 353C235 356 248 345 248 329C233 327 222 338 220 353Z"/>
       <path d="M282 388V258H403V388Z"/><rect x="300" y="240" width="85" height="18" rx="3"/><path d="M322 240L333 192H352L363 240"/><path d="M335 192V184C324 183 320 170 328 164C326 151 341 146 347 154C358 150 366 162 357 169C360 176 353 183 346 182"/>
       <path d="M302 287h.1M330 287h.1M357 287h.1M383 287h.1M302 310h.1M330 310h.1M357 310h.1M383 310h.1M383 333h.1M383 356h.1M383 377h.1"/>
       <path d="M300 337H327V323L351 345L327 367V353H300"/>
       <path d="M403 355H598M403 355V180A33 30 0 0 1 470 180V355M470 355V200A35 24 0 0 1 540 200V355M492 190V355M517 190V355M492 210H517M492 235H517M492 260H517M492 285H517M492 310H517M492 335H517M540 268L598 298V355M555 355V318H577V355"/>
-      <path stroke="#57b33e" stroke-width="7.5" d="M640 396C540 405 420 425 335 445M640 427C560 435 470 450 410 467M640 458C580 464 520 475 480 485M640 490C600 495 570 502 545 510M140 424C320 432 500 490 640 558M140 455C300 465 450 510 545 555M140 487C260 497 370 525 440 557M140 520C210 528 270 540 318 557"/>
+      <g stroke="#57b33e" stroke-width="7.5"><path class="field" pathLength="1" style="--d:0.00s" d="M640 396C540 405 420 425 335 445"/><path class="field" pathLength="1" style="--d:0.12s" d="M640 427C560 435 470 450 410 467"/><path class="field" pathLength="1" style="--d:0.24s" d="M640 458C580 464 520 475 480 485"/><path class="field" pathLength="1" style="--d:0.36s" d="M640 490C600 495 570 502 545 510"/><path class="field" pathLength="1" style="--d:0.48s" d="M140 424C320 432 500 490 640 558"/><path class="field" pathLength="1" style="--d:0.60s" d="M140 455C300 465 450 510 545 555"/><path class="field" pathLength="1" style="--d:0.72s" d="M140 487C260 497 370 525 440 557"/><path class="field" pathLength="1" style="--d:0.84s" d="M140 520C210 528 270 540 318 557"/></g>
       <path d="M222 634V606M222 612C218 598 208 590 198 590C200 602 210 610 222 612ZM222 612C226 598 236 590 246 590C244 602 234 610 222 612ZM207 648A15 15 0 0 1 237 648M272 634V606M272 612C268 598 258 590 248 590C250 602 260 610 272 612ZM272 612C276 598 286 590 296 590C294 602 284 610 272 612ZM257 648A15 15 0 0 1 287 648M322 634V606M322 612C318 598 308 590 298 590C300 602 310 610 322 612ZM322 612C326 598 336 590 346 590C344 602 334 610 322 612ZM307 648A15 15 0 0 1 337 648"/>
       <rect x="198" y="648" width="149" height="20" rx="3"/><rect x="198" y="680" width="149" height="21" rx="3"/><rect x="198" y="713" width="149" height="21" rx="3"/><path d="M207 668V680M338 668V680M207 701V713M338 701V713"/>
       <circle cx="405" cy="752" r="20"/><path d="M425 745L433 742L430 750L436 756L427 757L424 764"/>
@@ -2025,7 +2027,7 @@ table.money th.fy26{color:var(--green-t)}
   var plx=[].slice.call(main.querySelectorAll('.story-photo .ph,#rice .ph,#volunteer-profile .ph,.services .ph,.toc .ph'));
   plx.forEach(function(f){f.classList.add('plx')});
 
-  // count up the big numbers (screen readers get the final value)
+  // count up only "18 countries" and "108 clients" (screen readers get the final value)
   function countUp(el){
     var n=el.querySelector('.n')||el;if(n.dataset.done)return;n.dataset.done=1;
     var txt=n.textContent.trim(),m=txt.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);if(!m)return;
@@ -2045,10 +2047,10 @@ table.money th.fy26{color:var(--green-t)}
 
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');io.unobserve(el);
-    if(el.matches('.big')||el.querySelector&&el.querySelector('.big .n'))[].forEach.call(el.matches('.big')?[el]:el.querySelectorAll('.big'),function(b){setTimeout(function(){countUp(b)},200)});
+    if(el.matches('.big.count')||el.querySelector&&el.querySelector('.big.count .n'))[].forEach.call(el.matches('.big.count')?[el]:el.querySelectorAll('.big.count'),function(b){setTimeout(function(){countUp(b)},200)});
     if(el.querySelector)el.querySelectorAll('.chart .fill').forEach(function(f){f.style.height=targets.get(f)});
   })},{rootMargin:'0px 0px -10% 0px',threshold:0.01});
-  main.querySelectorAll('.rv,.ph.wipe').forEach(function(el){io.observe(el)});
+  main.querySelectorAll('.rv,.ph.wipe,.draw').forEach(function(el){io.observe(el)});
 
   // scroll-linked effects: parallax drift, and photo "pages" dim and zoom as the next page slides over them
   var sticks=[].slice.call(main.querySelectorAll('.stick'));
